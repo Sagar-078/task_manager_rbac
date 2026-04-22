@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Manager RBAC API
 
-## Getting Started
+A scalable REST API for task management with authentication and role-based access control, built as part of a Backend Developer Intern assignment.
 
-First, run the development server:
+## Assignment Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+This project implements the backend requirements for a Backend Developer Intern position, focusing on secure, scalable API development with basic frontend integration planned.
+
+### Requirements Implemented
+- User registration and login with JWT authentication
+- Role-based access control (User/Admin roles)
+- CRUD operations for tasks
+- API versioning, validation, and error handling
+- Database schema design
+- Scalability considerations
+
+## Features
+
+### Authentication
+- User registration with password hashing (bcryptjs)
+- JWT token-based authentication
+- Secure password storage
+- Admin registration requires secret key for security
+
+### Authorization
+- Role-based access control system
+- User role: Manage own tasks only
+- Admin role: Manage all tasks
+
+### Task Management
+- Create, read, update, delete tasks
+- Ownership-based access control
+- Status tracking (pending/completed)
+
+### Security
+- Input validation with Zod
+- JWT token verification
+- Password hashing
+- Role-based permissions
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- MongoDB with Mongoose
+- JWT for authentication
+- Zod for validation
+- bcryptjs for password hashing
+
+## Project Structure
+
+```
+src/
+├── app/api/v1/
+│   ├── auth/          # Authentication endpoints
+│   └── tasks/         # Task CRUD endpoints
+├── lib/               # Database connection
+├── middleware/        # Auth and RBAC middleware
+├── models/            # Database schemas
+├── utils/             # Permission and utility functions
+└── validations/       # Input validation schemas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Set up environment variables in `.env.local`
+4. Run development server: `npm run dev`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Endpoints
 
-## Learn More
+### Authentication
+- `POST /api/v1/auth/register` - Register new user
+- `POST /api/v1/auth/login` - User login
 
-To learn more about Next.js, take a look at the following resources:
+### Tasks (Protected)
+- `GET /api/v1/tasks` - Get tasks (filtered by role)
+- `POST /api/v1/tasks` - Create task
+- `GET /api/v1/tasks/[id]` - Get single task
+- `PUT /api/v1/tasks/[id]` - Update task
+- `DELETE /api/v1/tasks/[id]` - Delete task
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Role-Based Access Control
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### User Permissions
+- Create own tasks
+- View own tasks
+- Update own tasks
+- Delete own tasks
 
-## Deploy on Vercel
+### Admin Permissions
+- All user permissions
+- View all tasks
+- Update any task
+- Delete any task
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database Schema
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### User
+- name, email, password (hashed), role
+- Timestamps
+
+### Task
+- title, description, status, user (reference)
+- Timestamps
+
+## Scalability Notes
+
+- Modular architecture for microservices
+- Stateless API design
+- Database relationships
+- Ready for horizontal scaling
+- API versioning for evolution
+
+## Deployment
+
+- Docker containerization
+- Vercel/Netlify hosting
+- Environment variable configuration
+
+## Testing
+
+- Manual API testing with Postman
+- Automated testing planned
+
+## Author
+
+Sagar Behera - Backend Developer Intern Assignment
